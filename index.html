@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мій проект — Premium Portfolio</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #121212;
+            --light: #ffffff;
+            --grey: #2a2a2a;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Inter', sans-serif; cursor: none; /* Ховаємо стандартний курсор */
+        }
+
+        body { background: var(--dark); color: var(--light); overflow-x: hidden; }
+
+        /* Кастомний курсор */
+        #cursor-dot { width: 8px; height: 8px; background: var(--gold); position: fixed; border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); }
+        #cursor-outline { width: 30px; height: 30px; border: 2px solid var(--gold); position: fixed; border-radius: 50%; pointer-events: none; z-index: 9998; transition: transform 0.1s ease-out; transform: translate(-50%, -50%); }
+
+        /* Навігація */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 20px 50px;
+            display: flex; justify-content: space-between; z-index: 1000;
+            transition: 0.4s;
+        }
+        nav.scrolled { background: rgba(18, 18, 18, 0.8); backdrop-filter: blur(10px); padding: 10px 50px; }
+        nav a { color: white; text-decoration: none; margin-left: 20px; font-weight: 300; }
+
+        /* Hero секція */
+        .hero { height: 100vh; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, #1a1a1a 0%, #000 100%); }
+        .hero-card { 
+            background: var(--grey); padding: 40px; border-radius: 20px; 
+            border-left: 5px solid var(--gold); text-align: center;
+        }
+
+        section { padding: 100px 10%; min-height: 80vh; }
+        h2 { font-size: 2.5rem; margin-bottom: 50px; border-bottom: 2px solid var(--gold); display: inline-block; }
+
+        /* Лічильники */
+        .stats { display: flex; gap: 50px; margin-top: 30px; }
+        .stat-item span { display: block; font-size: 2.5rem; font-weight: bold; color: var(--gold); }
+
+        /* Навички та прогрес-бари */
+        .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .progress-bar { background: #444; height: 10px; border-radius: 5px; margin-top: 10px; overflow: hidden; }
+        .progress-fill { background: var(--gold); height: 100%; width: 0; transition: 2s ease-out; }
+
+        /* Проекти */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .project-card { 
+            background: var(--grey); padding: 30px; border-radius: 10px; 
+            transition: 0.3s; position: relative; overflow: hidden;
+        }
+        .project-card:hover { transform: translateY(-10px); }
+        .project-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 3px; background: var(--gold); transition: 0.5s; }
+        .project-card:hover::after { width: 100%; }
+
+        /* Форма */
+        form { display: flex; flex-direction: column; max-width: 500px; gap: 15px; }
+        input, textarea { background: var(--grey); border: 1px solid #444; padding: 15px; color: white; border-radius: 5px; }
+        input:focus { border-color: var(--gold); outline: none; }
+        .btn-send { background: var(--gold); border: none; padding: 15px; font-weight: bold; transition: 0.3s; }
+        .btn-send:hover { background: #b8952d; transform: scale(1.02); }
+
+        @media (max-width: 768px) {
+            nav { padding: 15px; }
+            * { cursor: auto; }
+            #cursor-dot, #cursor-outline { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor-dot"></div>
+    <div id="cursor-outline"></div>
+
+    <nav id="navbar">
+        <div class="logo"><strong>Мій Проект</strong></div>
+        <div class="links">
+            <a href="#about">Про мене</a>
+            <a href="#skills">Навички</a>
+            <a href="#projects">Проекти</a>
+            <a href="#contact">Контакти</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-card" data-aos="zoom-in" data-aos-duration="1500">
+            <h1>Frontend Developer</h1>
+            <p>Створюю цифрові рішення майбутнього</p>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 data-aos="fade-right">Про мене</h2>
+        <p>Я спеціалізуюся на створенні високопродуктивних веб-додатків з акцентом на UX/UI.</p>
+        <div class="stats">
+            <div class="stat-item">
+                <span class="count" data-target="42">0</span>
+                <p>Проектів</p>
+            </div>
+            <div class="stat-item">
+                <span class="count" data-target="5">0</span>
+                <p>Років досвіду</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 data-aos="fade-right">Навички</h2>
+        <div class="skills-grid">
+            <div class="skill">
+                <p>HTML/CSS</p>
+                <div class="progress-bar"><div class="progress-fill" data-width="95%"></div></div>
+            </div>
+            <div class="skill">
+                <p>JavaScript</p>
+                <div class="progress-bar"><div class="progress-fill" data-width="85%"></div></div>
+            </div>
+            <div class="skill">
+                <p>React</p>
+                <div class="progress-bar"><div class="progress-fill" data-width="80%"></div></div>
+            </div>
+            <div class="skill">
+                <p>UI Design</p>
+                <div class="progress-bar"><div class="progress-fill" data-width="70%"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 data-aos="fade-right">Проекти</h2>
+        <div class="projects-grid">
+            <div class="project-card" data-aos="fade-up"><h3>E-commerce App</h3><p>Опис вашого крутого проекту.</p></div>
+            <div class="project-card" data-aos="fade-up" data-aos-delay="100"><h3>Crypto Dashboard</h3><p>Опис вашого крутого проекту.</p></div>
+            <div class="project-card" data-aos="fade-up" data-aos-delay="200"><h3>Social Media</h3><p>Опис вашого крутого проекту.</p></div>
+            <div class="project-card" data-aos="fade-up" data-aos-delay="300"><h3>AI Interface</h3><p>Опис вашого крутого проекту.</p></div>
+            <div class="project-card" data-aos="fade-up" data-aos-delay="400"><h3>Portfolio site</h3><p>Опис вашого крутого проекту.</p></div>
+            <div class="project-card" data-aos="fade-up" data-aos-delay="500"><h3>SaaS Platform</h3><p>Опис вашого крутого проекту.</p></div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 data-aos="fade-right">Контакт</h2>
+        <form id="contactForm">
+            <input type="text" placeholder="Ваше ім'я" required>
+            <input type="email" placeholder="Email" required>
+            <textarea rows="5" placeholder="Ваше повідомлення" required></textarea>
+            <button type="submit" class="btn-send">Надіслати</button>
+        </form>
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // Навігація при скролі
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+
+            // Анімація прогрес-барів при появі
+            const skillsSection = document.getElementById('skills');
+            const rect = skillsSection.getBoundingClientRect();
+            if (rect.top < window.innerHeight) {
+                document.querySelectorAll('.progress-fill').forEach(bar => {
+                    bar.style.width = bar.getAttribute('data-width');
+                });
+            }
+        });
+
+        // Кастомний курсор
+        const dot = document.getElementById('cursor-dot');
+        const outline = document.getElementById('cursor-outline');
+        window.addEventListener('mousemove', (e) => {
+            dot.style.left = e.clientX + 'px';
+            dot.style.top = e.clientY + 'px';
+            outline.style.left = e.clientX + 'px';
+            outline.style.top = e.clientY + 'px';
+        });
+
+        // Лічильники (Animated Counters)
+        const counters = document.querySelectorAll('.count');
+        counters.forEach(counter => {
+            const updateCount = () => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const speed = 200;
+                const inc = target / speed;
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + inc);
+                    setTimeout(updateCount, 10);
+                } else {
+                    counter.innerText = target + '+';
+                }
+            };
+            
+            // Запуск лічильника при скролі (проста перевірка)
+            window.addEventListener('scroll', function scrollHandler() {
+                if (counter.getBoundingClientRect().top < window.innerHeight) {
+                    updateCount();
+                    window.removeEventListener('scroll', scrollHandler);
+                }
+            });
+        });
+
+        // Валідація форми
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Дякуємо! Ваше повідомлення надіслано успішно.');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
